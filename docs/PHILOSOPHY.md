@@ -15,3 +15,9 @@ Cân bằng giữa tính all-in-one và sự đơn giản; mức độ tự đ�
 - Thứ tự ưu tiên do chủ dự án nêu: Constraint-based > Feedback-based > Value-based > State-based > Goal-based > Rule-based.
 - Thứ tự ưu tiên sửa đổi giới hạn: Hierarchical Constraints > Manual Revision > Evidence-based Revision.
 - Draft: phân cấp giới hạn, đề xuất sửa đổi dựa trên bằng chứng và yêu cầu chủ sở hữu phê duyệt. Số cấp, quyền ngoại lệ và thuật toán xử lý xung đột: TBD.
+
+## Data and methodology preferences
+- Tracking: Automated > Minimal > Contextual > On-demand; Comprehensive không được chọn.
+- Tổ chức phương pháp: Workflow-based > Context-based; Module-based và Composable không được chọn.
+- Tương tác: Workflow-driven > Conversation-driven > Event-driven.
+- Draft: tối thiểu hóa nhập liệu, chỉ thu thập dữ liệu có mục đích; AI điều phối workflow dựa trên context. Quyền truy cập, thực thi, lưu trữ và tiêu chí chọn workflow: TBD.
