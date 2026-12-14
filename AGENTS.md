@@ -9,3 +9,6 @@ Status: Draft (trừ yêu cầu đánh dấu nội dung chưa thống nhất).
 - Đề xuất: cập nhật decision log khi có quyết định được duyệt; giữ thay đổi nhỏ, dễ review.
 - Không đưa dữ liệu cá nhân, bí mật hoặc token vào repository.
 - Ngôn ngữ tài liệu đề xuất: tiếng Việt, giữ thuật ngữ kỹ thuật tiếng Anh.
+
+## Approved operational entry point
+Đọc README, Constitution v0.2 và bốn tài liệu Operational Model v0.1 trước khi vận hành. Kiểm tra capability và quyền; không giả lập thành công. Sau Weekly Review, thực hiện maintenance trong quyền đã cấp; trigger implementation TBD. Cập nhật quyết định đã duyệt, giữ Draft/TBD cho phần chưa quyết định.
