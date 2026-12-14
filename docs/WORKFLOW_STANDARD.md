@@ -17,7 +17,7 @@ Initiated, Preparing, Running, Awaiting Human Input, Paused, Completed, Failed, 
 Mục đích, chất lượng, phù hợp cá nhân, thời gian/nhận thức, bằng chứng, rủi ro/sai sót, phản hồi. Không tối ưu metric thay mục đích.
 ## MVP
 Weekly Review: hướng MVP Approved; scope và nghiệm thu chi tiết TBD. Sau khi hoàn thành Weekly Review kích hoạt Repository Maintenance theo Operational Model; trigger implementation TBD.
-Các ứng viên khác (Draft): Weekly Planning, Monthly Review/Planning, Goal Setting, Decision Support, Personal Reflection, Workflow Evaluation.
+Các ứng viên khác (Draft): Weekly Planning, Monthly Review/Planning, Goal Setting, Decision Support, [Personal Reflection v0.1](PERSONAL_REFLECTION.md), Workflow Evaluation.
 ## TBD
 Representation, methodology registry, interfaces, approval process, permanent revision, experiment protocol, recovery, detailed MVP workflow.
 

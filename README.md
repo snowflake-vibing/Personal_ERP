@@ -25,6 +25,7 @@ Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông 
 
 ## Experimental MVP
 - [Weekly Review v0.1](docs/WEEKLY_REVIEW.md) — Draft experimental baseline; owner-defined timebox.
+- [Personal Reflection v0.1](docs/PERSONAL_REFLECTION.md) — Draft experimental baseline (`src/personal_erp/workflows/personal_reflection.py`); owner-defined timebox.
 - Development: Experiment-first, feedback after each run.
 
 ## Technical handoff
