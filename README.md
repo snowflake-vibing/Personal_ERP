@@ -1,6 +1,6 @@
 # Personal_ERP
 
-**Phase: MVP Definition** · **Constitution v0.2: Approved**
+**Phase: Technical Architecture — preparation** · **Constitution v0.2: Approved**
 
 AI-powered Personal Governance System hỗ trợ năng lực tự quản trị cá nhân. Core assets: Context, Data, Methodology, Workflow. App riêng không bắt buộc. MVP direction: Weekly Review (Approved); scope và công nghệ: TBD.
 
@@ -22,3 +22,7 @@ Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông 
 - [Memory Model](docs/MEMORY_MODEL.md)
 - [AI Portability](docs/AI_PORTABILITY.md)
 - [Workflow Standard](docs/WORKFLOW_STANDARD.md)
+
+## Experimental MVP
+- [Weekly Review v0.1](docs/WEEKLY_REVIEW.md) — Draft experimental baseline; owner-defined timebox.
+- Development: Experiment-first, feedback after each run.
