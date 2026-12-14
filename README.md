@@ -1,11 +1,12 @@
 # Personal_ERP
 
-**Status: Draft — Discovery**
+**Phase: Conceptual System Design** · **Constitution v0.2: Approved**
 
-Dự án khám phá một ứng dụng quản trị cuộc sống cá nhân, kết hợp Second Brain và các công cụ quản lý trong một hệ thống thống nhất. Phạm vi cụ thể: TBD.
+AI-powered Personal Governance System hỗ trợ năng lực tự quản trị cá nhân. Core assets: Context, Data, Methodology, Workflow. App riêng không bắt buộc. MVP và công nghệ: TBD.
 
 ## Tài liệu
-- [Product Constitution — Draft](docs/PRODUCT_CONSTITUTION.md)
+- [Product Constitution](docs/PRODUCT_CONSTITUTION.md)
+- [Discovery record](docs/DISCOVERY_RECORD.md)
 - [Vision](docs/VISION.md)
 - [Philosophy](docs/PHILOSOPHY.md)
 - [Requirements](docs/REQUIREMENTS.md)
@@ -13,10 +14,5 @@ Dự án khám phá một ứng dụng quản trị cuộc sống cá nhân, k�
 - [Decision log](docs/DECISIONS.md)
 - [AI working rules](AGENTS.md)
 
-## Trạng thái tài liệu
-- Draft: đề xuất chưa được duyệt.
-- TBD: chưa xác định.
-- Approved: được chủ dự án xác nhận rõ ràng.
-- Superseded: đã được thay thế.
-
-Không lưu dữ liệu cá nhân nhạy cảm hoặc thông tin xác thực trong repository.
+Draft: chưa duyệt; TBD: chưa xác định; Approved: chủ sở hữu xác nhận; Superseded: đã thay thế.
+Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông tin xác thực.
