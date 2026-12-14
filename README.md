@@ -5,6 +5,7 @@
 Dự án khám phá một ứng dụng quản trị cuộc sống cá nhân, kết hợp Second Brain và các công cụ quản lý trong một hệ thống thống nhất. Phạm vi cụ thể: TBD.
 
 ## Tài liệu
+- [Product Constitution — Draft](docs/PRODUCT_CONSTITUTION.md)
 - [Vision](docs/VISION.md)
 - [Philosophy](docs/PHILOSOPHY.md)
 - [Requirements](docs/REQUIREMENTS.md)
