@@ -1,8 +1,8 @@
 # Personal_ERP
 
-**Phase: Conceptual System Design** · **Constitution v0.2: Approved**
+**Phase: MVP Definition** · **Constitution v0.2: Approved**
 
-AI-powered Personal Governance System hỗ trợ năng lực tự quản trị cá nhân. Core assets: Context, Data, Methodology, Workflow. App riêng không bắt buộc. MVP và công nghệ: TBD.
+AI-powered Personal Governance System hỗ trợ năng lực tự quản trị cá nhân. Core assets: Context, Data, Methodology, Workflow. App riêng không bắt buộc. MVP direction: Weekly Review (Approved); scope và công nghệ: TBD.
 
 ## Tài liệu
 - [Product Constitution](docs/PRODUCT_CONSTITUTION.md)
@@ -16,3 +16,9 @@ AI-powered Personal Governance System hỗ trợ năng lực tự quản trị c
 
 Draft: chưa duyệt; TBD: chưa xác định; Approved: chủ sở hữu xác nhận; Superseded: đã thay thế.
 Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông tin xác thực.
+
+## Operational Model v0.1 — Approved
+- [Operational Model](docs/OPERATIONAL_MODEL.md)
+- [Memory Model](docs/MEMORY_MODEL.md)
+- [AI Portability](docs/AI_PORTABILITY.md)
+- [Workflow Standard](docs/WORKFLOW_STANDARD.md)
