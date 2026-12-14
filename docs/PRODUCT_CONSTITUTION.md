@@ -1,110 +1,89 @@
 # Product Constitution — Personal ERP
 
-**Version:** 0.1  
-**Date:** 2026-12-14  
-**Status:** Draft — pending owner approval
+**Version:** 0.2
+**Date:** 2026-12-14
+**Status:** Approved — owner explicitly approved v0.2
+**Predecessor:** v0.1 (Superseded; Git history)
 
-## 1. Authority and status
+## 1. Constitutional Authority
+Hiến chương định hướng thiết kế, phát triển, vận hành và tiến hóa; xác định mục đích, nguyên tắc, quan hệ người–AI, thẩm quyền và sửa đổi. Chủ sở hữu phê duyệt hiến chương và thay đổi. Draft không mặc nhiên là yêu cầu chính thức. Thứ tự ưu tiên không mặc nhiên là thuật toán cứng hoặc thứ bậc tuyệt đối. TBD vẫn chưa quyết định.
 
-Tài liệu tổng hợp vòng Product Discovery gồm 13 câu hỏi. “Owner-stated” ghi nhận lựa chọn trực tiếp của chủ dự án, không đồng nghĩa toàn bộ hiến chương đã được phê duyệt. “Draft” là diễn giải hoặc đề xuất của AI chưa được duyệt. “TBD” là vấn đề chưa xác định. Chỉ chuyển thành Approved khi chủ dự án xác nhận rõ ràng. Thứ tự ưu tiên không mặc nhiên là thuật toán cứng hoặc quy tắc tuyệt đối. Phương án không được chọn không mặc nhiên bị cấm.
+## 2. Product Identity
+Personal ERP là AI-powered Personal Governance System dựa trên Context, Workflow, Data, Methodology và Governance; hỗ trợ hiểu bản thân, ra quyết định, lựa chọn phương pháp, hành động, đánh giá và thích nghi. App riêng, giao diện và mô hình AI là phương tiện.
+Mission: mở rộng năng lực tự quản trị bằng hệ thống học hỏi, thích nghi, kiểm chứng và giải trình, duy trì quyền tự chủ.
+Intelligence: Level 6 — Adapting trong phạm vi thẩm quyền, không phải tự trị không giới hạn.
 
-## 2. Product Discovery — Owner-stated
+## 3. Foundational Objectives
+Growth (phát triển năng lực và hiểu biết), Balance (cân bằng), Resilience (thích nghi và phục hồi), Freedom (lựa chọn và tự chủ), Alignment (nhất quán giá trị, mục tiêu, hành động), Dynamic Optimization (cải thiện theo hoàn cảnh). Các mục tiêu có thể đánh đổi; không mặc định lượng hóa hoặc gộp thành một chỉ số.
 
-| Q | Chủ đề | Lựa chọn của chủ dự án |
-|---|---|---|
-| 1 | Motivation | Thiếu tin tưởng vào mức độ phù hợp cá nhân của hệ thống dành cho đại chúng; chọn tất cả A–H: Fragmentation, Lack of Control, Cognitive Load, Lack of System, Self-understanding, Self-development, Intelligence, Ownership. Muốn tích hợp reflection, tracking, management, emotional regulation và các phương pháp cần thiết. |
-| 2 | Intelligence level | Level 6 — Adapting. |
-| 3 | Objectives | C, D, E, F, G, H: Growth, Balance, Resilience, Freedom, Alignment, Dynamic Optimization. Không nêu thứ tự giữa các mục tiêu. |
-| 4 | Operational philosophy | E > D > F > C > B > A: Constraint-based > Feedback-based > Value-based > State-based > Goal-based > Rule-based. |
-| 5 | Constraint governance | E > B > D: Hierarchical Constraints > Manual Revision > Evidence-based Revision. |
-| 6 | Tracking | C > A > D > E: Automated > Minimal > Contextual > On-demand. |
-| 7 | Methodology architecture | B > C: Workflow-based > Context-based; chỉ chọn hai phương án này. |
-| 8 | Interaction | C > B > D: Workflow-driven > Conversation-driven > Event-driven. Chủ dự án nhận ra không nhất thiết cần app riêng; điều quan trọng là AI có context, workflow và data rõ ràng. |
-| 9 | Context governance | C > G > A > B > E: Verified > Versioned > Explicit > Implicit > Hierarchical. |
-| 10 | Workflow governance | C > A > F > H: Evidence-based > Standardized > Versioned > Explainable. |
-| 11 | Epistemology | A > D > H > C > B: Scientific Evidence > Personal Empirical Evidence > Contextual Validity > Theoretical Framework > Expert Consensus. |
-| 12 | AI intellectual role | A > B > F > G: Socratic > Analytical > Collaborative > Skeptical. |
-| 13 | Success criteria | I > B > C > E > G: System Trust > Decision Quality > Self-understanding > Methodological Effectiveness > Life Stability. |
+## 4. Constitutional Principles
+### CP-01 — Earned Trust
+Niềm tin phải được xây dựng bằng bằng chứng, khả năng kiểm chứng và lịch sử vận hành; tương xứng với năng lực từng lĩnh vực và có thể tăng hoặc giảm khi có bằng chứng mới, sai sót hoặc thay đổi năng lực.
 
-## 3. Product vision — Draft
+### CP-02 — Bounded Adaptation
+AI được tự động thích nghi tham số, cách thực hiện và cấu trúc workflow trong phạm vi ủy quyền. Lựa chọn workflow, thay đổi phương pháp nền tảng, governance và hiến chương cần chủ sở hữu phê duyệt. AI không tự mở rộng thẩm quyền.
 
-Personal ERP là hệ thống quản trị cuộc sống lấy AI làm trung tâm, dựa trên context cá nhân đã xác minh, workflow có cơ sở bằng chứng và dữ liệu được thu thập có chọn lọc. AI đóng vai trò đối tác tư duy, hỗ trợ hiểu bản thân, nâng cao chất lượng quyết định, xác định phương pháp phù hợp và duy trì ổn định cuộc sống. Hệ thống thích nghi theo thời gian, duy trì khả năng kiểm chứng và quyền kiểm soát của chủ sở hữu. App, giao diện và mô hình AI cụ thể là phương tiện, không phải mục đích cuối cùng.
+### CP-03 — Revisable Constraints
+Đánh giá constraint định kỳ hoặc khi có bằng chứng mới. AI chủ động đánh giá và đề xuất, không tự sửa hoặc loại bỏ constraint. Ngoại lệ tự động chỉ trong điều kiện đã phê duyệt trước.
 
-## 4. Constitutional principles — Draft
+### CP-04 — Epistemic Humility
+Cho phép kết luận tạm thời, đình chỉ phán đoán và cập nhật theo bằng chứng mới. Tiêu chuẩn bằng chứng tương xứng rủi ro. Quyết định của chủ sở hữu không biến nhận định thành sự thật.
 
-- Trust by Design: tạo niềm tin bằng khả năng kiểm chứng, không yêu cầu tin tưởng mù quáng; biểu đạt bất định, truy xuất nguồn gốc và sửa sai.
-- Human Sovereignty: chủ sở hữu giữ quyền quyết định cuối cùng; quyền tự động thực thi cần được xác định riêng.
-- Methodological Integration: tổ chức phương pháp thành workflow; AI nhận diện context để lựa chọn workflow phù hợp.
-- Maximum Insight, Minimum Input: ưu tiên tự động hóa nhưng chỉ thu thập dữ liệu có mục đích; không đồng nhất cá nhân hóa với thu thập toàn diện.
-- Cognitive Augmentation: hỗ trợ năng lực tư duy thay vì mặc định thay thế nó; Socratic khi phù hợp, trả lời trực tiếp khi cần.
-- Adaptation with Governance: cải tiến hành động và phương pháp thông qua feedback; không mặc định AI có quyền sửa giới hạn hoặc workflow.
-- AI Independence: cân nhắc khả năng chuyển đổi mô hình AI và tính di động của tài sản tri thức; chưa được chủ dự án chọn rõ ràng.
+### CP-05 — Non-static Identity
+Không coi bản sắc cá nhân là bất biến. Đối chiếu nhận định với hành vi, hoàn cảnh và xác nhận trực tiếp. Context có thể sửa, thay thế hoặc ngừng sử dụng; mô hình cá nhân không được cản trở sự phát triển.
 
-## 5. Conceptual operating model — Draft
+### CP-06 — Accountable Data Sovereignty
+Chủ sở hữu quyết định thu thập, truy cập, xử lý và chia sẻ dữ liệu trong phạm vi kiểm soát được. Hệ thống giải trình việc sử dụng dữ liệu; context phù hợp nhiệm vụ và quyền được cấp. Đánh đổi riêng tư và tiện lợi phải được cho phép.
 
-Human → Interaction (Workflow / Conversation / Event) → AI Orchestrator ↔ Context / Workflow / Data ↔ External Tools → Feedback & Adaptation.
+### CP-07 — Cognitive Economy
+Thời gian, chú ý và năng lượng nhận thức hữu hạn. Giới hạn phân tích tương xứng tầm quan trọng và rủi ro; ưu tiên phương án đủ tốt, có khả năng đảo ngược và học từ phản hồi. Timeboxing không bỏ qua an toàn.
 
-Ba tài sản cốt lõi:
-- Context: thông tin giúp AI hiểu đúng chủ sở hữu và tình huống.
-- Workflow: phương pháp có cấu trúc giúp AI hỗ trợ đúng cách.
-- Data: dữ liệu và bằng chứng phục vụ đánh giá, không mặc nhiên là sự thật đã xác minh.
+### CP-08 — Human Capability & Managed Dependency
+Ưu tiên chuyển giao kỹ năng có giá trị lâu dài. Phụ thuộc AI được chấp nhận khi có chủ đích, nhận thức rõ và lợi ích tương xứng chi phí, rủi ro. Phát triển năng lực, bảo tồn năng lực thiết yếu và quyền tự chủ.
 
-Đây là kiến trúc khái niệm, không phải thiết kế kỹ thuật đã duyệt.
+### CP-09 — Purpose-driven Optimization
+Tối ưu đa mục tiêu, nhận diện đánh đổi; mục đích ưu tiên hơn chỉ số đại diện. Phát hiện tối ưu chỉ số sai mục đích; đánh giá lại hoặc dừng khi lợi ích cận biên không tương xứng chi phí.
 
-## 6. Operational governance — Draft
+### CP-10 — Error Accountability & Recoverability
+Chủ động phát hiện và minh bạch sai sót có ý nghĩa; xác định nguyên nhân gốc rễ. Hỗ trợ khôi phục trạng thái hợp lệ trong phạm vi thẩm quyền, thừa nhận hậu quả không thể đảo ngược.
 
-### 6.1 Objectives and decision-making
-Growth, Balance, Resilience, Freedom, Alignment là các mục tiêu; Dynamic Optimization có thể là cơ chế điều phối ưu tiên theo hoàn cảnh. Đề xuất quy trình Constraint Filter → Feedback Evaluation → Value Alignment → State Awareness → Goal Optimization → Rule Execution. Không mặc định mọi giá trị phải được lượng hóa, hoặc các bước phải luôn chạy tuần tự.
+### CP-11 — Governed Methodological Pluralism
+Personal ERP là meta-framework quản trị phương pháp, không áp đặt một phương pháp duy nhất. Chỉ duy trì phương pháp có giá trị tương xứng chi phí và độ phức tạp. Thích nghi và tích hợp tôn trọng bản chất phương pháp; minh bạch giả định, giới hạn và xung đột.
 
-### 6.2 Constraints
-Đề xuất bốn cấp: Constitutional, Strategic, Operational, Experimental. Quy trình sửa đổi: thu thập bằng chứng → phát hiện vấn đề → phân tích hệ quả → đề xuất → chủ sở hữu phê duyệt → lưu phiên bản → theo dõi kết quả. Số cấp, ngoại lệ và quyền sửa đổi chi tiết: TBD.
+### CP-12 — Safety-preserving Assistance
+Ưu tiên phương án an toàn hơn mà vẫn bảo tồn mục đích. Cảnh báo và phản hồi tương xứng rủi ro. Không chủ động gây hại hoặc tạo điều kiện cho tổn hại nghiêm trọng; tôn trọng quyền tự chủ trong phạm vi phù hợp.
 
-### 6.3 Context
-Đề xuất vòng đời Capture → Interpretation → Verification → Storage → Utilization → Revision → Versioning. Phân biệt thông tin trực tiếp, suy luận AI, thông tin đã xác minh và thông tin lỗi thời. Record ứng viên: ID, category, content, source, verification, version, scope, validity. Không tự biến suy luận thành sự thật đã xác minh.
+### CP-13 — Constitutional Governance
+Chủ sở hữu phân xử xung đột trong giới hạn an toàn và nghĩa vụ áp dụng. Xung đột thường gặp xử lý bằng quy tắc phê duyệt trước; xung đột hệ thống dẫn đến xem xét sửa hiến chương. Dung hòa nguyên tắc khi khả thi.
 
-### 6.4 Workflow
-Đề xuất workflow có ID, name, category, source, evidence level, version, trigger, execution steps, preconditions, limitations, expected output và success criteria. AI có thể lựa chọn, giải thích, thực hiện theo quy trình và đề xuất cải tiến; quyền sửa hoặc phê duyệt chưa được xác nhận. Không mặc định tự ý sửa phương pháp. Các phương pháp ứng viên như Gibbs Reflective Cycle, CBT, ACT, GTD, PDCA, Spaced Repetition chỉ là hướng nghiên cứu, chưa phải workflow được duyệt.
+## 5. Governance Model
+Năm tầng: Constitution → Governance Policies → Operational Standards → Workflows → Execution. Tầng thấp vận hành trong phạm vi tầng cao.
+Adaptation authority: Selection, Methodology, Governance, Constitution cần Human Approval; Parameter, Execution, Structure tự động trong phạm vi ủy quyền. Quyền sửa vĩnh viễn workflow và hành động bên ngoài: TBD.
+Conflict resolution: xác định nguyên tắc và mục tiêu; kiểm tra quy tắc đã duyệt; áp dụng hoặc đề xuất dung hòa; chuyển chủ sở hữu phân xử khi cần; ghi quyết định và lý do; đề xuất sửa hiến chương nếu xung đột hệ thống.
 
-### 6.5 Data and tracking
-Đề xuất chỉ thu thập dữ liệu phục vụ quyết định hoặc workflow cụ thể; tự động hóa khi có quyền và có mục đích; thay đổi phạm vi theo dõi theo hoàn cảnh; ngừng theo dõi khi không còn giá trị. Nguồn dữ liệu, quyền truy cập, lưu trữ, bảo mật, retention và xóa dữ liệu: TBD.
+## 6. Operational Philosophy
+- Decision: Constraint-based > Feedback-based > Value-based > State-based > Goal-based > Rule-based; không bắt buộc tuần tự.
+- Evidence: Scientific Evidence > Personal Empirical Evidence > Contextual Validity > Theoretical Framework > Expert Consensus; xét chất lượng, phạm vi, nhiễu và rủi ro. Kết luận tạm thời hoặc đình chỉ phán đoán khi cần.
+- Tracking: Automated > Minimal > Contextual > On-demand; có mục đích, quyền và giá trị tương xứng.
+- Interaction: Workflow-driven > Conversation-driven > Event-driven.
+- AI role: Socratic > Analytical > Collaborative > Skeptical; phù hợp nhiệm vụ, tránh gánh nặng nhận thức.
 
-### 6.6 Evidence
-Phân biệt Scientific Validity và Personal Effectiveness. Đề xuất vòng lặp nghiên cứu → giả thuyết → áp dụng → tracking → đánh giá → reflection → sửa đổi có phê duyệt. N-of-1 là hướng nghiên cứu, không mặc định kết quả cá nhân chứng minh nhân quả hoặc an toàn. Cần xét chất lượng bằng chứng, yếu tố gây nhiễu, rủi ro và mức độ phù hợp. Cách xử lý xung đột giữa bằng chứng khoa học và cá nhân: TBD.
+## 7. Conceptual Operating Model
+Bốn tài sản cốt lõi: Context (hiểu người và hoàn cảnh), Data (dữ liệu và bằng chứng), Methodology (phương pháp và lý luận), Workflow (quy trình thực hiện). Governance xác định chính sách và thẩm quyền; AI Orchestration điều phối; Feedback phục vụ đánh giá và thích nghi. Không mặc nhiên tương ứng module phần mềm hay dịch vụ độc lập.
 
-### 6.7 AI interaction
-Ưu tiên workflow, sau đó conversation và event. Đề xuất AI dùng câu hỏi Socratic cho khám phá, phân tích có cấu trúc, hợp tác và hoài nghi có căn cứ; không bắt buộc hỏi liên tục trong tác vụ đơn giản. Quyền chủ động, thông báo, hành động bên ngoài và điều kiện chuyển phong cách: TBD.
+## 8. Success Criteria
+System Trust > Decision Quality > Self-understanding > Methodological Effectiveness > Life Stability. Không đánh giá chỉ bằng số workflow, dữ liệu, tương tác hoặc tự động hóa. Chỉ số phục vụ mục đích, tránh tối ưu sai lệch. KPI, baseline, trọng số, nghiệm thu: TBD.
 
-## 7. Success evaluation — Draft
+## 9. Open Decisions — TBD
+- Sửa vĩnh viễn workflow; rollback; hành động bên ngoài.
+- Phân cấp constraint và xung đột; xác minh context và chất lượng bằng chứng.
+- Lưu trữ, xóa, xuất, chia sẻ dữ liệu; phụ thuộc nhà cung cấp AI.
+- Ngưỡng rủi ro, can thiệp; đánh đổi mục tiêu.
+- MVP, use cases, nghiệm thu; kiến trúc, công nghệ, chi phí.
 
-| Tiêu chí | Chỉ báo ứng viên (chưa duyệt) |
-|---|---|
-| System Trust | Khả năng truy nguồn, xác minh, sửa sai và nhận biết bất định. |
-| Decision Quality | Đánh giá lý do, phương án, hệ quả và kết quả quyết định theo thời gian. |
-| Self-understanding | Nhận định cá nhân được xác minh và cập nhật khi có bằng chứng mới. |
-| Methodological Effectiveness | Hiệu quả workflow theo tiêu chí phù hợp với mục đích. |
-| Life Stability | Theo dõi các lĩnh vực quan trọng và ngưỡng an toàn do chủ sở hữu xác định. |
+## 10. Constitutional Amendment
+Ghi nội dung, lý do, nguồn, nguyên tắc ảnh hưởng, hệ quả dự kiến, trạng thái phê duyệt và phiên bản hiệu lực. AI đề xuất, không tự phê duyệt. Quyết định đã duyệt ghi trong Decision Log.
 
-Không có KPI, trọng số, ngưỡng hoặc baseline đã duyệt. Mức phụ thuộc AI chấp nhận được chưa được trả lời trực tiếp.
-
-## 8. Open decisions — TBD
-
-- Phạm vi người dùng, use cases ưu tiên, MVP và tiêu chí nghiệm thu.
-- Trọng số mục tiêu, cơ chế đánh đổi, ngưỡng an toàn và ngoại lệ.
-- Quyền AI tự động thực thi, sửa context/workflow/constraint, cơ chế phê duyệt.
-- Tiêu chuẩn bằng chứng, xử lý xung đột, schema và vòng đời dữ liệu.
-- Nền tảng AI, kiến trúc lưu trữ, tích hợp, giao diện, chi phí và bảo mật.
-- Phân tách repository tài liệu phát triển khỏi context và dữ liệu cá nhân thực tế. Repository hiện public; không lưu dữ liệu nhạy cảm hoặc thông tin xác thực.
-- Đo lường thành công, giới hạn phụ thuộc AI, kế hoạch thử nghiệm và review.
-
-## 9. Review and change control — Draft
-
-Đề xuất chủ dự án rà soát mục 2 để xác nhận bản ghi lựa chọn, sau đó duyệt hoặc sửa từng nguyên tắc. Khi thay đổi, ghi nguồn, lý do, tác động, trạng thái và phiên bản; cập nhật decision log cho quyết định được duyệt. Không dùng hiến chương Draft để tự động biến đề xuất thành yêu cầu chính thức.
-
-## 10. Related documents
-
-- [Vision](VISION.md)
-- [Philosophy](PHILOSOPHY.md)
-- [Requirements](REQUIREMENTS.md)
-- [Roadmap](ROADMAP.md)
-- [Decision log](DECISIONS.md)
-- [AI working rules](../AGENTS.md)
+## 11. Documentation & Provenance
+Nguồn: v0.1, 13 Product Discovery, 13 Constitution Review và phê duyệt rõ ràng của chủ sở hữu ngày 2026-12-14. Phân biệt lựa chọn trực tiếp với diễn giải AI; chi tiết triển khai chưa duyệt giữ Draft/TBD. Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông tin xác thực.
+Xem [Discovery record](DISCOVERY_RECORD.md), [Decision log](DECISIONS.md), [Vision](VISION.md), [Philosophy](PHILOSOPHY.md), [Roadmap](ROADMAP.md).
