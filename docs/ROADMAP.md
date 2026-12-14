@@ -1,14 +1,17 @@
 # Product Roadmap
 
-Status: Draft
+Status: Draft — sequencing proposal; dates and resources TBD.
 
-| Giai đoạn đề xuất | Kết quả mong muốn |
+| Phase | Status |
 |---|---|
-| Discovery | Làm rõ vấn đề, tầm nhìn và triết lý |
-| Requirements | Xác định yêu cầu và phạm vi MVP |
-| Design | Đánh giá phương án kiến trúc và UX |
-| Prototype | Kiểm chứng giả thuyết chính |
-| Implementation | Phát triển phạm vi đã duyệt |
-| Evaluation | Đánh giá và cải tiến |
+| Foundation | Completed |
+| Product Discovery | Completed |
+| Constitution Review & Synthesis | Completed |
+| Constitution v0.2 | Approved |
+| Conceptual System Design | In progress |
+| Functional Requirements & MVP | TBD |
+| Technical Architecture | TBD |
+| Prototype & Implementation | TBD |
+| Evaluation | TBD |
 
-Thứ tự, thời hạn, milestone và nguồn lực: TBD. Không phải cam kết triển khai.
+Conceptual design: domain model, context, data, methodology, workflow, governance, AI orchestration, feedback. No technology selection yet.
