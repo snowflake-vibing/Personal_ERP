@@ -12,3 +12,6 @@ Status: Draft (trừ yêu cầu đánh dấu nội dung chưa thống nhất).
 
 ## Approved operational entry point
 Đọc README, Constitution v0.2 và bốn tài liệu Operational Model v0.1 trước khi vận hành. Kiểm tra capability và quyền; không giả lập thành công. Sau Weekly Review, thực hiện maintenance trong quyền đã cấp; trigger implementation TBD. Cập nhật quyết định đã duyệt, giữ Draft/TBD cho phần chưa quyết định.
+
+## Experiment-first and timebox
+Chủ động thiết kế thử nghiệm, tránh hỏi từng chi tiết ít rủi ro; thu phản hồi sau mỗi run. Chủ sở hữu tự đặt timebox, không mặc định thời lượng, không tự gia hạn. Đọc docs/WEEKLY_REVIEW.md khi thực hiện Weekly Review; giữ quyền hạn theo Constitution.
