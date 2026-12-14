@@ -37,3 +37,7 @@ Status: Owner-stated selections; reconstructed labels, not verbatim transcript. 
 | CR-13 | E>F>I>J — Human Arbitration, Predefined Conflict Rules, Constitutional Amendment, Principle Balancing |
 
 Source: project discovery/review conversation and v0.1 Git history. Approved synthesis: DEC-002. No personal sensitive context included.
+
+## MVP and interaction follow-up
+MVP-01: B+C+D+E+F+G+H+I+J+K (unordered). MVP-02: A+B+C+E+F+J+K (unordered). MVP-03: A–P (all). Full labels in WEEKLY_REVIEW.md. Remaining design details delegated for experimentation, not blanket approval. Owner-defined timebox, no default. DEC-004.
+Owner requests consistent cross-AI decision dialogue: options → recommendation → owner choice. DEC-005; see AI_INTERACTION_STANDARD.md.
