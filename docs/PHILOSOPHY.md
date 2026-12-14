@@ -35,3 +35,8 @@ Cân bằng giữa tính all-in-one và sự đơn giản; mức độ tự đ�
 - Draft: phân biệt độ tin cậy khoa học với hiệu quả cá nhân; kết quả cá nhân không tự chứng minh quan hệ nhân quả hoặc an toàn.
 - Draft: AI là đối tác tư duy, hỗ trợ phát triển năng lực nhận thức; ưu tiên câu hỏi Socratic khi phù hợp, trả lời trực tiếp khi nhiệm vụ yêu cầu.
 - TBD: tiêu chuẩn đánh giá bằng chứng, xử lý xung đột giữa các nguồn, điều kiện lựa chọn phong cách tương tác.
+
+## Trust by design — Draft
+- Success priorities stated by owner: System Trust > Decision Quality > Self-understanding > Methodological Effectiveness > Life Stability.
+- Draft: tạo dựng niềm tin bằng khả năng xác minh context, nguồn workflow, lịch sử phiên bản, giải thích, phê duyệt, truy xuất nguồn dữ liệu, feedback và biểu đạt bất định.
+- TBD: tiêu chuẩn kiểm chứng, đo lường độ tin cậy, xử lý lỗi và giới hạn phụ thuộc AI.
