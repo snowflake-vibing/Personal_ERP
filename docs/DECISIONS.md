@@ -34,3 +34,9 @@ ID / Date / Status / Context / Options / Decision / Rationale / Consequences.
 - Date: 2026-12-14
 - Owner delegates preliminary experimental design to AI and prefers feedback after each use over extended discovery. Owner sets timebox; no default duration; extension requires consent.
 - Weekly Review selections and experimental defaults recorded in WEEKLY_REVIEW.md; technical details remain Draft/TBD. Constitution and authority boundaries unchanged.
+
+## DEC-005 — Portable AI interaction preference
+- Status: Approved
+- Date: 2026-12-15
+- Owner wants other AI agents to communicate in the same decision-oriented style: present options, recommend, then let owner choose. Apply across clients.
+- Operational interpretation: contextual lettered options, trade-offs, reasoned recommendation and one focused question for material decisions; minor reversible details delegated under DEC-004. See AI_INTERACTION_STANDARD.md. No authority expansion.
