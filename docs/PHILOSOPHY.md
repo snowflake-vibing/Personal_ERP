@@ -21,3 +21,10 @@ Cân bằng giữa tính all-in-one và sự đơn giản; mức độ tự đ�
 - Tổ chức phương pháp: Workflow-based > Context-based; Module-based và Composable không được chọn.
 - Tương tác: Workflow-driven > Conversation-driven > Event-driven.
 - Draft: tối thiểu hóa nhập liệu, chỉ thu thập dữ liệu có mục đích; AI điều phối workflow dựa trên context. Quyền truy cập, thực thi, lưu trữ và tiêu chí chọn workflow: TBD.
+
+## Context and workflow governance — Product Discovery
+- Context priorities stated by owner: Verified > Versioned > Explicit > Implicit > Hierarchical.
+- Workflow priorities stated by owner: Evidence-based > Standardized > Versioned > Explainable.
+- Draft: phân biệt thông tin đã xác minh với suy luận AI; lưu nguồn gốc và lịch sử phiên bản context.
+- Draft: AI lựa chọn workflow phù hợp, giải thích lựa chọn, thực hiện theo quy trình và đề xuất cải tiến; quyền sửa đổi và phê duyệt workflow cần xác nhận thêm.
+- TBD: schema, tiêu chuẩn bằng chứng, cơ chế xác minh, quyền ngoại lệ, xử lý xung đột và phiên bản.
