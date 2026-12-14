@@ -26,3 +26,7 @@ Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông 
 ## Experimental MVP
 - [Weekly Review v0.1](docs/WEEKLY_REVIEW.md) — Draft experimental baseline; owner-defined timebox.
 - Development: Experiment-first, feedback after each run.
+
+## Technical handoff
+- [Developer handoff](docs/HANDOFF.md) — start here for Codex or Antigravity.
+- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — Draft, Functional Memory v0.1 next.
