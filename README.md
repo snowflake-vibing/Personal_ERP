@@ -29,4 +29,4 @@ Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông 
 
 ## Technical handoff
 - [Developer handoff](docs/HANDOFF.md) — start here for Codex or Antigravity.
-- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — Draft, Functional Memory v0.1 next.
+- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — Draft, Functional Memory v0.1 prototype implemented (`db/migrations/`, `src/personal_erp/memory/`, `tests/test_functional_memory.py`).

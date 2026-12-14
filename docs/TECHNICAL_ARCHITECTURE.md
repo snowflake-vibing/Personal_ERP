@@ -14,4 +14,9 @@ Candidate tables: personal_context, observations, event_logs, state_snapshots, d
 5. Workspace integration, automation, cross-AI validation later.
 ## Acceptance candidates
 Authorized CRUD, unauthorized access denied, source/verification preserved, duplicate retry safe, correction and export tested, workflow checkpoint resumes, no secrets in repository. Exact criteria TBD.
-No database, migrations, cloud project, credentials or integration have been created or tested as of handoff. Supabase plugin was discovered but not connected. Stack and schema remain Draft.
+
+## Implementation status (Draft — v0.1 prototype)
+- PostgreSQL 16+ schema & RLS migrations drafted in `db/migrations/0001_functional_memory_schema.sql` and `db/migrations/0002_rls_and_roles.sql`, with local `docker-compose.yml` and `.env.example`.
+- Narrow Python interface & CLI implemented in `src/personal_erp/memory/` (SQLAlchemy 2.0 + Pydantic), enforcing owner isolation, scope/role checks, sensitivity ceilings, idempotency, revision chains, audit logging, checkpoint/resume, and JSON export.
+- Synthetic acceptance suite (`tests/test_functional_memory.py`) verified 7/7 tests passing locally against SQLite.
+- Live PostgreSQL/RLS execution, managed cloud project (e.g., Supabase), credentials, and workspace integrations remain unprovisioned/untested (Docker daemon was not running locally; cloud provisioning requires owner approval). Stack and schema remain Draft.
