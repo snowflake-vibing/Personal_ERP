@@ -20,3 +20,8 @@ Weekly Review: hướng MVP Approved; scope và nghiệm thu chi tiết TBD. Sau
 Các ứng viên khác (Draft): Weekly Planning, Monthly Review/Planning, Goal Setting, Decision Support, Personal Reflection, Workflow Evaluation.
 ## TBD
 Representation, methodology registry, interfaces, approval process, permanent revision, experiment protocol, recovery, detailed MVP workflow.
+
+## Owner-defined timebox — Approved
+Chủ sở hữu tự đặt thời lượng cho mọi workflow; không có thời lượng mặc định. AI điều chỉnh độ sâu, theo dõi thời gian nếu có khả năng, chỉ gia hạn khi được đồng ý, ghi nhận phần chưa hoàn thành.
+## Experiment-first development — Approved direction
+AI chủ động thiết kế baseline thử nghiệm trong phạm vi thẩm quyền, lấy phản hồi sau mỗi lần sử dụng; không tự phê duyệt thay đổi phương pháp, governance, dữ liệu hoặc sửa vĩnh viễn vượt quyền. Xem [Weekly Review v0.1](WEEKLY_REVIEW.md).
