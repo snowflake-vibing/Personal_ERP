@@ -18,3 +18,6 @@ A+B+E+F+G+H+I+K: Centralized Governance, Federated Execution, AI-managed, Human-
 Approved trigger: sau khi hoàn thành Weekly Review; có thể đổi theo lịch chủ sở hữu phê duyệt. Quyết định quan trọng đã duyệt có thể cập nhật ngay. Kiểm tra thay đổi, quyền hạn, đồng bộ tài liệu/workflow/methodology/standards/decision log/roadmap, commit hợp lệ, xác minh nhất quán và báo cáo. Không tự sửa Constitution, methodology hoặc mở rộng quyền; không đưa dữ liệu cá nhân nhạy cảm lên repo public. Chỉ báo thành công sau xác nhận công cụ. Cơ chế trigger thực tế TBD, chưa kích hoạt.
 ## TBD
 Database, automation infrastructure, providers, integrations, permission policies, source mapping, cost, MVP scope chi tiết. Không đồng nhất suy luận với dữ liệu xác minh.
+
+## Interaction preference — DEC-005
+Cross-AI default: context, meaningful options, recommendation with rationale, owner choice for material decisions. See AI_INTERACTION_STANDARD.md. Minor details remain delegated under DEC-004.
