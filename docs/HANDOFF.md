@@ -3,6 +3,8 @@ Date: 2026-12-14
 Status: Current handoff; technical proposals Draft.
 ## Read first
 AGENTS.md, README.md, docs/PRODUCT_CONSTITUTION.md, docs/OPERATIONAL_MODEL.md, docs/MEMORY_MODEL.md, docs/AI_PORTABILITY.md, docs/WORKFLOW_STANDARD.md, docs/WEEKLY_REVIEW.md, docs/TECHNICAL_ARCHITECTURE.md, docs/DECISIONS.md.
+## Interaction with owner
+Read docs/AI_INTERACTION_STANDARD.md. Use Vietnamese with English technical terms; explain context, offer meaningful lettered options and trade-offs, recommend with rationale, ask owner to choose when material. Handle minor reversible design details autonomously within authority; do not restart discovery. DEC-005.
 ## Intent
 AI-powered Personal Governance System, conversation-first, GitHub-backed, AI-agnostic, workflow-driven. Owner interacts primarily through AI chat; GitHub stores governance and workflows, private DB stores personal history/state, workspace stores execution artifacts. Target Level 6 operational portability, not yet achieved.
 ## Approved constraints
