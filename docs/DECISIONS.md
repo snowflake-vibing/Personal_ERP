@@ -20,3 +20,11 @@ ID / Date / Status / Context / Options / Decision / Rationale / Consequences.
 - Owner approved all five synthesis decisions: AI-powered Personal Governance System; CP-01–13; five governance layers; Context, Data, Methodology, Workflow; constitutional scope separated from implementation.
 - Owner explicitly approved Product Constitution v0.2 and requested GitHub synchronization and Conceptual System Design.
 - Consequences: v0.1 superseded; open decisions remain TBD; no technology or external execution authority approved.
+
+## DEC-003 — Operational Model v0.1 and MVP direction
+- Status: Approved
+- Date: 2026-12-14
+- Owner approved Operational Model, Memory Model, AI Portability Standard, Workflow Standard and Weekly Review MVP direction.
+- Approved repository maintenance trigger: after completion of Weekly Review; schedule may be changed by owner. Important approved decisions may be synchronized immediately.
+- OM-01 Conversation-first/GitHub-backed/AI-agnostic; OM-02 C+D+E+F+G; OM-03 B+E+F+G+H; OM-04 Level 6; OM-05 A+B+C+E+F+G+H; OM-06 B+E+I+J; OM-07 D+E+F+G+H+I+J; OM-08 B+E+F+G+I+K; OM-09 A+B+E+F+G+H+I+K. See four operational documents for meanings.
+- Constitution unchanged. Technical choices, detailed MVP scope, acceptance criteria and automation implementation remain TBD/Draft. No new blanket execution authority.
