@@ -13,10 +13,10 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     MetaData,
-    String,
     Table,
     Text,
     UniqueConstraint,
+    Uuid,
     and_,
     create_engine,
     desc,
@@ -53,7 +53,7 @@ def _build_metadata() -> MetaData:
     Table(
         "workflow_runs",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("workflow_id", Text, nullable=False),
         Column("workflow_version", Text, nullable=False),
@@ -80,7 +80,7 @@ def _build_metadata() -> MetaData:
     Table(
         "personal_context",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("context_key", Text, nullable=False, index=True),
         Column("category", Text, nullable=False),
@@ -89,10 +89,10 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("revision", Integer, nullable=False),
-        Column("supersedes_id", String(36), nullable=True),
+        Column("supersedes_id", Uuid(as_uuid=False), nullable=True),
         Column("validity_start", DateTime(timezone=True), nullable=False),
         Column("validity_end", DateTime(timezone=True), nullable=True),
         Column("schema_version", Text, nullable=False),
@@ -105,7 +105,7 @@ def _build_metadata() -> MetaData:
     Table(
         "goals",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("title", Text, nullable=False),
         Column("domain", Text, nullable=False),
@@ -117,10 +117,10 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("revision", Integer, nullable=False),
-        Column("supersedes_id", String(36), nullable=True),
+        Column("supersedes_id", Uuid(as_uuid=False), nullable=True),
         Column("schema_version", Text, nullable=False),
         Column("idempotency_key", Text, nullable=True),
         Column("created_at", DateTime(timezone=True), nullable=False),
@@ -131,7 +131,7 @@ def _build_metadata() -> MetaData:
     Table(
         "observations",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("domain", Text, nullable=False),
         Column("summary", Text, nullable=False),
@@ -141,10 +141,10 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("revision", Integer, nullable=False),
-        Column("supersedes_id", String(36), nullable=True),
+        Column("supersedes_id", Uuid(as_uuid=False), nullable=True),
         Column("schema_version", Text, nullable=False),
         Column("idempotency_key", Text, nullable=True),
         Column("created_at", DateTime(timezone=True), nullable=False),
@@ -155,7 +155,7 @@ def _build_metadata() -> MetaData:
     Table(
         "event_logs",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("event_type", Text, nullable=False),
         Column("event_time", DateTime(timezone=True), nullable=False),
@@ -164,7 +164,7 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("schema_version", Text, nullable=False),
         Column("idempotency_key", Text, nullable=True),
@@ -176,7 +176,7 @@ def _build_metadata() -> MetaData:
     Table(
         "state_snapshots",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("snapshot_type", Text, nullable=False),
         Column("snapshot_time", DateTime(timezone=True), nullable=False),
@@ -185,10 +185,10 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("revision", Integer, nullable=False),
-        Column("supersedes_id", String(36), nullable=True),
+        Column("supersedes_id", Uuid(as_uuid=False), nullable=True),
         Column("schema_version", Text, nullable=False),
         Column("idempotency_key", Text, nullable=True),
         Column("created_at", DateTime(timezone=True), nullable=False),
@@ -199,7 +199,7 @@ def _build_metadata() -> MetaData:
     Table(
         "decision_logs",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("title", Text, nullable=False),
         Column("context", Text, nullable=False),
@@ -213,10 +213,10 @@ def _build_metadata() -> MetaData:
         Column("verification_status", Text, nullable=False),
         Column("sensitivity_level", Text, nullable=False),
         Column("source", Text, nullable=False),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("evidence_refs", JSON, nullable=False),
         Column("revision", Integer, nullable=False),
-        Column("supersedes_id", String(36), nullable=True),
+        Column("supersedes_id", Uuid(as_uuid=False), nullable=True),
         Column("schema_version", Text, nullable=False),
         Column("idempotency_key", Text, nullable=True),
         Column("created_at", DateTime(timezone=True), nullable=False),
@@ -227,9 +227,9 @@ def _build_metadata() -> MetaData:
     Table(
         "review_results",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("review_type", Text, nullable=False),
         Column("period_start", DateTime(timezone=True), nullable=False),
         Column("period_end", DateTime(timezone=True), nullable=False),
@@ -253,9 +253,9 @@ def _build_metadata() -> MetaData:
     Table(
         "feedback",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
-        Column("workflow_run_id", String(36), ForeignKey("workflow_runs.id"), nullable=True),
+        Column("workflow_run_id", Uuid(as_uuid=False), ForeignKey("workflow_runs.id"), nullable=True),
         Column("rating", Integer, nullable=True),
         Column("usefulness", Text, nullable=True),
         Column("friction_notes", Text, nullable=True),
@@ -272,12 +272,12 @@ def _build_metadata() -> MetaData:
     Table(
         "audit_logs",
         md,
-        Column("id", String(36), primary_key=True),
+        Column("id", Uuid(as_uuid=False), primary_key=True),
         Column("owner_id", Text, nullable=False, index=True),
         Column("actor_id", Text, nullable=False),
         Column("action", Text, nullable=False),
         Column("target_table", Text, nullable=False),
-        Column("target_id", String(36), nullable=True),
+        Column("target_id", Uuid(as_uuid=False), nullable=True),
         Column("outcome", Text, nullable=False),
         Column("reason", Text, nullable=True),
         Column("metadata", JSON, nullable=False),
@@ -349,6 +349,11 @@ class MemoryStore:
         metadata: Optional[dict[str, Any]] = None,
     ) -> None:
         with self.engine.begin() as conn:
+            if self.engine.dialect.name == "postgresql":
+                conn.execute(
+                    text("SELECT set_config('app.current_owner_id', :owner_id, true)"),
+                    {"owner_id": owner_id},
+                )
             conn.execute(
                 insert(self.tables["audit_logs"]).values(
                     id=_new_id(),
@@ -417,6 +422,8 @@ class MemoryStore:
         for k, v in data.items():
             if isinstance(v, datetime):
                 data[k] = v.isoformat()
+            elif isinstance(v, uuid.UUID):
+                data[k] = str(v)
         return data
 
     def _find_idempotent(

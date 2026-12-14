@@ -16,7 +16,8 @@ Candidate tables: personal_context, observations, event_logs, state_snapshots, d
 Authorized CRUD, unauthorized access denied, source/verification preserved, duplicate retry safe, correction and export tested, workflow checkpoint resumes, no secrets in repository. Exact criteria TBD.
 
 ## Implementation status (Draft — v0.1 prototype)
-- PostgreSQL 16+ schema & RLS migrations drafted in `db/migrations/0001_functional_memory_schema.sql` and `db/migrations/0002_rls_and_roles.sql`, with local `docker-compose.yml` and `.env.example`.
-- Narrow Python interface & CLI implemented in `src/personal_erp/memory/` (SQLAlchemy 2.0 + Pydantic), enforcing owner isolation, scope/role checks, sensitivity ceilings, idempotency, revision chains, audit logging, checkpoint/resume, and JSON export.
-- Synthetic acceptance suite (`tests/test_functional_memory.py`) verified 7/7 tests passing locally against SQLite.
-- Live PostgreSQL/RLS execution, managed cloud project (e.g., Supabase), credentials, and workspace integrations remain unprovisioned/untested (Docker daemon was not running locally; cloud provisioning requires owner approval). Stack and schema remain Draft.
+- PostgreSQL 16+ schema & RLS migrations drafted in `db/migrations/0001_functional_memory_schema.sql` and `db/migrations/0002_rls_and_roles.sql`, with local `docker-compose.yml` (default host port `5433` to avoid host port `5432` conflicts) and `.env.example`.
+- Transactional RLS & least-privilege verification script `db/verify_rls.sql` verified against live Docker PostgreSQL 16 (`erp_reader` / `erp_writer` isolation, `WITH CHECK` sensitivity ceiling, append-only `event_logs`/`audit_logs`, idempotency unique index, `set_updated_at()` trigger).
+- Narrow Python interface & CLI implemented in `src/personal_erp/memory/` (SQLAlchemy 2.0 + Pydantic + optional `psycopg[binary]`), enforcing owner isolation, scope/role checks, sensitivity ceilings, idempotency, revision chains, audit logging, checkpoint/resume, and JSON export.
+- Synthetic acceptance suite (`tests/test_functional_memory.py`) verified 7/7 tests passing locally on SQLite AND 7/7 tests passing against live Docker PostgreSQL 16, plus CLI `seed-synthetic` / `query` / `export` smoke verification on PostgreSQL 16.
+- Managed cloud project (e.g., Supabase), production credentials, Weekly Review v0.1 live experimental run, and workspace integrations remain unprovisioned/pending (cloud provisioning requires owner approval). Stack and schema remain Draft.

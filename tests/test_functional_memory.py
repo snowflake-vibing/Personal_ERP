@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -30,10 +32,12 @@ from personal_erp.memory import (  # noqa: E402
 
 class FunctionalMemoryAcceptanceTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.store = MemoryStore("sqlite:///:memory:")
-        self.store.initialize()
-        self.owner_id = "synthetic-owner-1"
-        self.other_owner_id = "synthetic-owner-2"
+        self.db_url = os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:")
+        self.store = MemoryStore(self.db_url)
+        if self.db_url.startswith("sqlite"):
+            self.store.initialize()
+        self.owner_id = f"synthetic-owner-1-{uuid.uuid4().hex[:8]}"
+        self.other_owner_id = f"synthetic-owner-2-{uuid.uuid4().hex[:8]}"
         self.owner_actor = ActorContext(
             owner_id=self.owner_id,
             actor_id="ai-agent-alpha",
@@ -54,6 +58,24 @@ class FunctionalMemoryAcceptanceTests(unittest.TestCase):
         )
 
     def tearDown(self) -> None:
+        if not self.db_url.startswith("sqlite"):
+            owners = [self.owner_id, self.other_owner_id]
+            cleanup_order = [
+                "feedback",
+                "review_results",
+                "decision_logs",
+                "state_snapshots",
+                "event_logs",
+                "observations",
+                "goals",
+                "personal_context",
+                "workflow_runs",
+                "audit_logs",
+            ]
+            with self.store.engine.begin() as conn:
+                for table_name in cleanup_order:
+                    tbl = self.store.tables[table_name]
+                    conn.execute(delete(tbl).where(tbl.c.owner_id.in_(owners)))
         self.store.close()
 
     def test_authorized_crud_and_epistemic_metadata_preserved(self) -> None:
@@ -166,11 +188,14 @@ class FunctionalMemoryAcceptanceTests(unittest.TestCase):
         reader_rows = self.store.query_memory(self.reader_actor, self.owner_id, "observations")
         self.assertEqual(len(reader_rows), 0)
 
-        # Verify audit_logs recorded denials
+        # Verify audit_logs recorded denials for this test's owners
         audit_tbl = self.store.tables["audit_logs"]
         with self.store.engine.begin() as conn:
             denied = conn.execute(
-                select(audit_tbl).where(audit_tbl.c.outcome == "denied")
+                select(audit_tbl).where(
+                    audit_tbl.c.outcome == "denied",
+                    audit_tbl.c.owner_id.in_([self.owner_id, self.other_owner_id]),
+                )
             ).all()
         self.assertGreaterEqual(len(denied), 3)
 

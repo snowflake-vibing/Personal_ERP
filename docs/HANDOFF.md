@@ -8,15 +8,15 @@ AI-powered Personal Governance System, conversation-first, GitHub-backed, AI-agn
 ## Approved constraints
 Constitution v0.2, operational model v0.1, Weekly Review MVP direction, experiment-first and feedback after every use, owner-defined timebox (no default), GitHub maintenance after completed Weekly Review. AI may design experimental details within authority; methodology/governance/permission changes and permanent changes beyond authority require owner approval. No blanket execution authority.
 ## Next task
-1. Start local PostgreSQL via `docker compose up -d` (once Docker Desktop is running) or provision a managed database with owner approval, and verify `db/migrations/` + RLS policies against live PostgreSQL.
-2. Run an experimental Weekly Review v0.1 session using `personal_erp.memory` (with owner-defined timebox) and collect feedback.
-3. Evaluate MCP/REST exposure for cross-AI portability (Level 6 target) based on feedback.
+1. Run an experimental Weekly Review v0.1 session using `personal_erp.memory` against local PostgreSQL 16 (with owner-defined timebox) and collect feedback.
+2. Evaluate MCP/REST exposure for cross-AI portability (Level 6 target) and managed PostgreSQL (e.g., Supabase) based on feedback.
 Ask only for material blockers, permissions, costs or governance choices. Do not provision paid/cloud resources without approval.
 ## Current state
-Functional Memory v0.1 (Draft/Experimental) prototype implemented:
-- `db/migrations/0001_functional_memory_schema.sql` & `0002_rls_and_roles.sql` (PostgreSQL 16+ DDL, 10 candidate tables, least-privilege roles & RLS policies).
-- `docker-compose.yml` & `.env.example` for local PostgreSQL dev.
-- `src/personal_erp/memory/` (`models.py`, `store.py`, `cli.py`) implementing authorized CRUD, epistemic metadata, idempotency, revision/correction, audit logs, checkpoint/resume, and JSON export.
-- `tests/test_functional_memory.py`: 7/7 synthetic acceptance tests passing locally on SQLite. Live PostgreSQL/RLS execution and cloud/workspace integrations are not yet tested. Keep draft status and update decision log for approvals. Do not claim tests or writes succeeded without evidence.
+Functional Memory v0.1 (Draft/Experimental) prototype verified locally on SQLite and live Docker PostgreSQL 16:
+- `db/migrations/0001_functional_memory_schema.sql` & `0002_rls_and_roles.sql` (PostgreSQL 16+ DDL, 10 candidate tables, least-privilege roles & tightened `USING`/`WITH CHECK` RLS policies), verified with `db/verify_rls.sql` on Docker PostgreSQL 16 (`personal_erp_postgres`, port `5433`).
+- `docker-compose.yml` & `.env.example` for local PostgreSQL dev (no secrets).
+- `src/personal_erp/memory/` (`models.py`, `store.py`, `cli.py`) with `Uuid(as_uuid=False)` and `psycopg[binary]` support, implementing authorized CRUD, epistemic metadata, idempotency, revision/correction, audit logs, checkpoint/resume, and JSON export.
+- `tests/test_functional_memory.py`: 7/7 synthetic acceptance tests passing on SQLite AND 7/7 passing on live Docker PostgreSQL 16; CLI smoke test (`seed-synthetic`, `query`, `export`) verified on live PostgreSQL 16.
+- Cloud DB provisioning, Weekly Review v0.1 live experimental run, and workspace integrations remain pending/TBD. Keep draft status and update decision log for approvals. Do not claim tests or writes succeeded without evidence.
 ## Privacy
 Repository public. Never commit personal history, sensitive records, credentials, tokens, real database exports or secrets. Keep private data separate. Use synthetic fixtures.

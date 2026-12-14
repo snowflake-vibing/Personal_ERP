@@ -70,56 +70,80 @@ CREATE POLICY owner_isolation_personal_context ON personal_context
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_goals ON goals
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_observations ON observations
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_event_logs ON event_logs
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_state_snapshots ON state_snapshots
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_decision_logs ON decision_logs
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_review_results ON review_results
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_feedback ON feedback
     USING (
         owner_id = current_setting('app.current_owner_id', true)
         AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
     )
-    WITH CHECK (owner_id = current_setting('app.current_owner_id', true));
+    WITH CHECK (
+        owner_id = current_setting('app.current_owner_id', true)
+        AND sensitivity_rank(sensitivity_level) <= sensitivity_rank(COALESCE(NULLIF(current_setting('app.max_sensitivity', true), ''), 'internal'))
+    );
 
 CREATE POLICY owner_isolation_audit_logs ON audit_logs
     USING (owner_id = current_setting('app.current_owner_id', true))
