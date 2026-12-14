@@ -28,3 +28,10 @@ Cân bằng giữa tính all-in-one và sự đơn giản; mức độ tự đ�
 - Draft: phân biệt thông tin đã xác minh với suy luận AI; lưu nguồn gốc và lịch sử phiên bản context.
 - Draft: AI lựa chọn workflow phù hợp, giải thích lựa chọn, thực hiện theo quy trình và đề xuất cải tiến; quyền sửa đổi và phê duyệt workflow cần xác nhận thêm.
 - TBD: schema, tiêu chuẩn bằng chứng, cơ chế xác minh, quyền ngoại lệ, xử lý xung đột và phiên bản.
+
+## Epistemology and AI intellectual role — Product Discovery
+- Evidence priorities stated by owner: Scientific Evidence > Personal Empirical Evidence > Contextual Validity > Theoretical Framework > Expert Consensus.
+- AI interaction role priorities stated by owner: Socratic > Analytical > Collaborative > Skeptical.
+- Draft: phân biệt độ tin cậy khoa học với hiệu quả cá nhân; kết quả cá nhân không tự chứng minh quan hệ nhân quả hoặc an toàn.
+- Draft: AI là đối tác tư duy, hỗ trợ phát triển năng lực nhận thức; ưu tiên câu hỏi Socratic khi phù hợp, trả lời trực tiếp khi nhiệm vụ yêu cầu.
+- TBD: tiêu chuẩn đánh giá bằng chứng, xử lý xung đột giữa các nguồn, điều kiện lựa chọn phong cách tương tác.
