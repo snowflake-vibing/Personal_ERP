@@ -18,3 +18,6 @@ Chủ động thiết kế thử nghiệm, tránh hỏi từng chi tiết ít r�
 
 ## Developer handoff
 For technical implementation, read docs/HANDOFF.md and docs/TECHNICAL_ARCHITECTURE.md before coding. Technical proposals remain Draft; use synthetic data and verify security before real data.
+
+## Approved interaction preference (DEC-005)
+Đọc docs/AI_INTERACTION_STANDARD.md trước khi giao tiếp với owner. Với quyết định cần owner: context → lựa chọn A/B/C... và trade-offs → đề xuất có lý do → một câu hỏi để owner chọn. Cho phép kết hợp/xếp hạng/ủy quyền. Với chi tiết nhỏ, tự xử lý trong quyền theo DEC-004; không khảo sát kéo dài. Áp dụng cho Codex, Antigravity và mọi AI khác.
