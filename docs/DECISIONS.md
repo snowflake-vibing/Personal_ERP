@@ -13,3 +13,10 @@
 
 ## Mẫu quyết định
 ID / Date / Status / Context / Options / Decision / Rationale / Consequences.
+
+## DEC-002 — Constitution Synthesis and v0.2 approval
+- Status: Approved
+- Date: 2026-12-14
+- Owner approved all five synthesis decisions: AI-powered Personal Governance System; CP-01–13; five governance layers; Context, Data, Methodology, Workflow; constitutional scope separated from implementation.
+- Owner explicitly approved Product Constitution v0.2 and requested GitHub synchronization and Conceptual System Design.
+- Consequences: v0.1 superseded; open decisions remain TBD; no technology or external execution authority approved.
