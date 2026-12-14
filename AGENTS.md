@@ -15,3 +15,6 @@ Status: Draft (trừ yêu cầu đánh dấu nội dung chưa thống nhất).
 
 ## Experiment-first and timebox
 Chủ động thiết kế thử nghiệm, tránh hỏi từng chi tiết ít rủi ro; thu phản hồi sau mỗi run. Chủ sở hữu tự đặt timebox, không mặc định thời lượng, không tự gia hạn. Đọc docs/WEEKLY_REVIEW.md khi thực hiện Weekly Review; giữ quyền hạn theo Constitution.
+
+## Developer handoff
+For technical implementation, read docs/HANDOFF.md and docs/TECHNICAL_ARCHITECTURE.md before coding. Technical proposals remain Draft; use synthetic data and verify security before real data.
