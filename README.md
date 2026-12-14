@@ -1,6 +1,6 @@
 # Personal_ERP
 
-**Phase: Technical Architecture — preparation** · **Constitution v0.2: Approved**
+**Phase: Experimental prototype — local validation** · **Constitution v0.2: Approved**
 
 AI-powered Personal Governance System hỗ trợ năng lực tự quản trị cá nhân. Core assets: Context, Data, Methodology, Workflow. App riêng không bắt buộc. MVP direction: Weekly Review (Approved); scope và công nghệ: TBD.
 
@@ -13,6 +13,7 @@ AI-powered Personal Governance System hỗ trợ năng lực tự quản trị c
 - [Roadmap](docs/ROADMAP.md)
 - [Decision log](docs/DECISIONS.md)
 - [AI working rules](AGENTS.md)
+- [AI Interaction Standard](docs/AI_INTERACTION_STANDARD.md) — owner-preferred communication across AI clients.
 
 Draft: chưa duyệt; TBD: chưa xác định; Approved: chủ sở hữu xác nhận; Superseded: đã thay thế.
 Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông tin xác thực.
