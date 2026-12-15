@@ -8,6 +8,7 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
+from bisect import bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
@@ -31,40 +32,114 @@ def _get_json(url: str, timeout: float = 3.0) -> Any:
         return json.loads(raw) if raw.strip() else None
 
 
+def _parse_event_interval(ev: dict[str, Any]) -> Optional[tuple[float, float]]:
+    ts = ev.get("timestamp")
+    duration = float(ev.get("duration") or 0.0)
+    if not isinstance(ts, str) or not ts.strip() or duration <= 0:
+        return None
+    try:
+        dt = datetime.fromisoformat(ts.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    start = dt.timestamp()
+    return (start, start + duration)
+
+
+def _merge_intervals(intervals: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    if not intervals:
+        return []
+    ordered = sorted(intervals)
+    merged: list[tuple[float, float]] = [ordered[0]]
+    for start, end in ordered[1:]:
+        prev_start, prev_end = merged[-1]
+        if start <= prev_end:
+            merged[-1] = (prev_start, max(prev_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def _overlap_seconds(
+    interval: tuple[float, float],
+    merged_targets: list[tuple[float, float]],
+    target_ends: list[float],
+) -> float:
+    w_start, w_end = interval
+    if w_end <= w_start or not merged_targets:
+        return 0.0
+    idx = bisect_right(target_ends, w_start)
+    total = 0.0
+    while idx < len(merged_targets):
+        t_start, t_end = merged_targets[idx]
+        if t_start >= w_end:
+            break
+        overlap = min(w_end, t_end) - max(w_start, t_start)
+        if overlap > 0:
+            total += overlap
+        idx += 1
+    return total
+
+
 def summarize_activitywatch_events(
     window_events: list[dict[str, Any]],
     afk_events: list[dict[str, Any]],
     include_titles: bool = False,
     top_n: int = 10,
 ) -> dict[str, Any]:
-    """Aggregate ActivityWatch window & AFK events; strips window titles unless explicitly requested."""
+    """Aggregate ActivityWatch window & AFK events using window ∩ not-afk when timestamps exist."""
     active_seconds = 0.0
     afk_seconds = 0.0
+    not_afk_intervals: list[tuple[float, float]] = []
+    has_afk_timestamps = False
+
     for ev in afk_events:
         duration = float(ev.get("duration") or 0.0)
         status = (ev.get("data") or {}).get("status")
+        interval = _parse_event_interval(ev)
+        if interval is not None:
+            has_afk_timestamps = True
         if status == "not-afk":
             active_seconds += duration
+            if interval is not None:
+                not_afk_intervals.append(interval)
         elif status == "afk":
             afk_seconds += duration
+
+    has_window_timestamps = any(_parse_event_interval(ev) is not None for ev in window_events)
+    active_filter_applied = bool(afk_events) and has_afk_timestamps and (has_window_timestamps or not window_events)
+    merged_not_afk = _merge_intervals(not_afk_intervals) if active_filter_applied else []
+    not_afk_ends = [end for _, end in merged_not_afk]
 
     app_seconds: dict[str, float] = defaultdict(float)
     title_seconds: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     total_window_seconds = 0.0
+    active_window_seconds = 0.0
 
     for ev in window_events:
         duration = float(ev.get("duration") or 0.0)
         if duration <= 0:
             continue
+        total_window_seconds += duration
+        if active_filter_applied:
+            w_interval = _parse_event_interval(ev)
+            effective_seconds = _overlap_seconds(w_interval, merged_not_afk, not_afk_ends) if w_interval else 0.0
+        else:
+            effective_seconds = duration
+
+        if effective_seconds <= 0:
+            continue
+
+        active_window_seconds += effective_seconds
         data = ev.get("data") or {}
         app = str(data.get("app") or "unknown").strip() or "unknown"
-        app_seconds[app] += duration
-        total_window_seconds += duration
+        app_seconds[app] += effective_seconds
         if include_titles:
             title = str(data.get("title") or "").strip()
             if title:
                 sanitized = " ".join(title.split())[:120]
-                title_seconds[app][sanitized] += duration
+                title_seconds[app][sanitized] += effective_seconds
 
     sorted_apps = sorted(app_seconds.items(), key=lambda kv: kv[1], reverse=True)[: max(1, top_n)]
     top_apps: list[dict[str, Any]] = []
@@ -80,7 +155,9 @@ def summarize_activitywatch_events(
     return {
         "active_minutes": round(active_seconds / 60.0, 1),
         "afk_minutes": round(afk_seconds / 60.0, 1),
+        "active_window_minutes": round(active_window_seconds / 60.0, 1),
         "tracked_window_minutes": round(total_window_seconds / 60.0, 1),
+        "active_filter_applied": active_filter_applied,
         "window_event_count": len(window_events),
         "afk_event_count": len(afk_events),
         "titles_included": include_titles,

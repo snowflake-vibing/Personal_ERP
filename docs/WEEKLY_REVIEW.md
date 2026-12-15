@@ -12,5 +12,9 @@ Human Owner sets duration; no default duration. AI adapts depth and priorities t
 Prepare context and overview; guided reflection; goal/performance review; diagnosis; methodology review; strategic adaptation; next-week planning; system review; feedback; authorized memory consolidation and workspace updates. After completion, repository maintenance within authority. Do not fabricate writes or completion.
 ## Memory and feedback
 Structured logs and snapshots as initial experimental focus; event/decision logs and longitudinal profile remain part of approved Memory Model. Collect feedback after each run; evaluate and propose improvements. Permanent revisions beyond authority require approval.
+### Conversational UX refinements (Draft — from run-1 feedback)
+Rút ra từ phản hồi phiên Weekly Review thử nghiệm đầu tiên (`3/5` — *vẫn còn hơi dài hoặc vướng ở một vài điểm*):
+1. **Bắt đầu từ số liệu đã lọc sạch (`window ∩ not-afk`):** không hỏi câu mở chung chung trước khi phân loại thời gian rạch ròi (`Output`, `Leverage`, `Bắt buộc`, `Trôi/Ma sát`).
+2. **Rút gọn số lượt hỏi:** gộp tối đa trong 2–3 lượt tập trung theo timebox thay vì đi lần lượt từng câu dài; ẩn hoàn toàn UUID/checkpoint khỏi lời thoại.
 ## TBD
 Database, workspace providers, integration, permissions, exact acceptance criteria, automation implementation. No sensitive personal data in public repository.

@@ -134,26 +134,57 @@ class ActivityWatchAndMCPTests(unittest.TestCase):
 
     def test_activitywatch_summary_privacy_and_opt_in_persist(self) -> None:
         window_events = [
-            {"duration": 1800, "data": {"app": "Code.exe", "title": "secret-project - VS Code"}},
-            {"duration": 600, "data": {"app": "chrome.exe", "title": "Private Email Inbox"}},
-            {"duration": 300, "data": {"app": "Code.exe", "title": "another-file.py"}},
+            # 1800s Code.exe: overlaps [00:00..00:30] -> 30m not-afk
+            {
+                "timestamp": "2026-12-15T10:00:00Z",
+                "duration": 1800,
+                "data": {"app": "Code.exe", "title": "secret-project - VS Code"},
+            },
+            # 600s chrome.exe: [00:30..00:40] -> 10m not-afk
+            {
+                "timestamp": "2026-12-15T10:30:00Z",
+                "duration": 600,
+                "data": {"app": "chrome.exe", "title": "Private Email Inbox"},
+            },
+            # 600s Code.exe spanning [00:35..00:45], where [00:40..00:45] is AFK -> only 5m active
+            {
+                "timestamp": "2026-12-15T10:35:00Z",
+                "duration": 600,
+                "data": {"app": "Code.exe", "title": "another-file.py"},
+            },
+            # 1200s LockApp.exe purely during AFK [00:45..01:05] -> 0m active (excluded)
+            {
+                "timestamp": "2026-12-15T10:45:00Z",
+                "duration": 1200,
+                "data": {"app": "LockApp.exe", "title": "Windows Default Lock Screen"},
+            },
         ]
         afk_events = [
-            {"duration": 2400, "data": {"status": "not-afk"}},
-            {"duration": 300, "data": {"status": "afk"}},
+            {"timestamp": "2026-12-15T10:00:00Z", "duration": 2400, "data": {"status": "not-afk"}},
+            {"timestamp": "2026-12-15T10:40:00Z", "duration": 1500, "data": {"status": "afk"}},
         ]
 
         safe_summary = summarize_activitywatch_events(window_events, afk_events, include_titles=False)
+        self.assertTrue(safe_summary["active_filter_applied"])
         self.assertEqual(safe_summary["active_minutes"], 40.0)
-        self.assertEqual(safe_summary["afk_minutes"], 5.0)
+        self.assertEqual(safe_summary["afk_minutes"], 25.0)
+        self.assertEqual(safe_summary["active_window_minutes"], 45.0)
+        self.assertEqual(safe_summary["tracked_window_minutes"], 70.0)
         self.assertFalse(safe_summary["titles_included"])
         self.assertEqual(safe_summary["top_apps"][0], {"app": "Code.exe", "minutes": 35.0})
+        self.assertEqual([a["app"] for a in safe_summary["top_apps"]], ["Code.exe", "chrome.exe"])
+        self.assertNotIn("LockApp.exe", json.dumps(safe_summary))
         self.assertNotIn("secret-project", json.dumps(safe_summary))
         self.assertNotIn("Private Email", json.dumps(safe_summary))
 
         with_titles = summarize_activitywatch_events(window_events, afk_events, include_titles=True)
         self.assertTrue(with_titles["titles_included"])
         self.assertIn("top_titles", with_titles["top_apps"][0])
+
+        # Fallback when no AFK events exist: uses raw duration with active_filter_applied=False
+        no_afk = summarize_activitywatch_events(window_events, [], include_titles=False)
+        self.assertFalse(no_afk["active_filter_applied"])
+        self.assertEqual(no_afk["active_window_minutes"], 70.0)
 
         # Graceful degradation when ActivityWatch endpoint is unreachable
         unreachable = fetch_activitywatch_summary(hours=1, base_url="http://127.0.0.1:59999", timeout=0.3)
