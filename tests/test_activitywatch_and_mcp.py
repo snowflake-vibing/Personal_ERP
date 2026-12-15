@@ -26,6 +26,7 @@ from personal_erp.mcp_server import create_mcp_server  # noqa: E402
 from personal_erp.memory import (  # noqa: E402
     ActorContext,
     MemoryStore,
+    PermissionDeniedError,
     Role,
     SensitivityLevel,
 )
@@ -264,6 +265,82 @@ class ActivityWatchAndMCPTests(unittest.TestCase):
         except Exception:
             # ToolError wrapping PermissionDeniedError is also valid denial behavior
             pass
+
+    def test_log_daily_nutrition_epistemic_separation_and_mcp(self) -> None:
+        with self.assertRaises(ValueError):
+            self.store.log_daily_nutrition(
+                actor=self.owner_actor,
+                owner_id=self.owner_id,
+                log_date="2026-12-15",
+                meals=[],
+                estimated_totals={"calories_kcal": 0},
+                assessment_summary="Empty",
+            )
+
+        sample_meals = [
+            {"meal": "lunch", "items": ["com tam suon bi cha", "rau muong luoc"]},
+            {"meal": "snack", "items": ["sua chua khong duong"]},
+        ]
+        sample_totals = {
+            "calories_kcal": 1150,
+            "protein_g": 52,
+            "carbs_g": 135,
+            "fat_g": 42,
+            "fiber_g": 9,
+        }
+
+        # INTERNAL writer is denied default SENSITIVE nutrition log
+        with self.assertRaises(PermissionDeniedError):
+            self.store.log_daily_nutrition(
+                actor=self.internal_writer,
+                owner_id=self.owner_id,
+                log_date="2026-12-15",
+                meals=sample_meals,
+                estimated_totals=sample_totals,
+                assessment_summary="Should fail sensitivity clearance",
+            )
+
+        mcp = create_mcp_server(store=self.store, actor=self.owner_actor)
+
+        async def run_nutrition() -> tuple[dict, dict]:
+            first = _extract_tool_json(
+                await mcp.call_tool(
+                    "memory_log_nutrition",
+                    {
+                        "log_date": "2026-12-15",
+                        "meals": sample_meals,
+                        "estimated_totals": sample_totals,
+                        "assessment_summary": "Protein kha on, hoi it chat xo.",
+                        "idempotency_key": "nut-2026-12-15",
+                    },
+                )
+            )
+            replay = _extract_tool_json(
+                await mcp.call_tool(
+                    "memory_log_nutrition",
+                    {
+                        "log_date": "2026-12-15",
+                        "meals": sample_meals,
+                        "estimated_totals": sample_totals,
+                        "assessment_summary": "Protein kha on, hoi it chat xo.",
+                        "idempotency_key": "nut-2026-12-15",
+                    },
+                )
+            )
+            return first, replay
+
+        first, replay = asyncio.run(run_nutrition())
+        meal_log = first["meal_log"]
+        est = first["nutrition_estimate"]
+        self.assertEqual(meal_log["epistemic_type"], "user_reported")
+        self.assertEqual(meal_log["verification_status"], "verified")
+        self.assertEqual(meal_log["sensitivity_level"], "sensitive")
+        self.assertEqual(est["snapshot_type"], "daily_nutrition_estimate")
+        self.assertEqual(est["epistemic_type"], "ai_inference")
+        self.assertEqual(est["verification_status"], "unverified")
+        self.assertEqual(est["evidence_refs"], [meal_log["id"]])
+        self.assertEqual(replay["meal_log"]["id"], meal_log["id"])
+        self.assertEqual(replay["nutrition_estimate"]["id"], est["id"])
 
 
 if __name__ == "__main__":

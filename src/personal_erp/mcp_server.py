@@ -97,6 +97,29 @@ def create_mcp_server(
         )
 
     @mcp.tool()
+    def memory_log_nutrition(
+        log_date: str,
+        meals: list[dict[str, Any]],
+        estimated_totals: dict[str, Any],
+        assessment_summary: str,
+        uncertainty_note: str = "AI rough estimate (~±15-20% without weighed portions)",
+        sensitivity_level: str = "sensitive",
+        idempotency_key: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """Log user-reported meals and AI-estimated calories/macros with epistemic separation."""
+        return active_store.log_daily_nutrition(
+            actor=active_actor,
+            owner_id=active_actor.owner_id,
+            log_date=log_date,
+            meals=meals,
+            estimated_totals=estimated_totals,
+            assessment_summary=assessment_summary,
+            uncertainty_note=uncertainty_note,
+            sensitivity_level=SensitivityLevel(sensitivity_level),
+            idempotency_key=idempotency_key,
+        )
+
+    @mcp.tool()
     def memory_record_observation(
         domain: str,
         summary: str,

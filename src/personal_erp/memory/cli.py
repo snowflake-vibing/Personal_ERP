@@ -180,6 +180,32 @@ def cmd_log_block(args: argparse.Namespace) -> None:
         store.close()
 
 
+def cmd_log_nutrition(args: argparse.Namespace) -> None:
+    store = MemoryStore(args.database_url)
+    if args.database_url.startswith("sqlite"):
+        store.initialize()
+    try:
+        actor = ActorContext(
+            owner_id=args.owner_id,
+            actor_id="cli-nutrition-log",
+            role=Role(args.role),
+            max_sensitivity=SensitivityLevel(args.max_sensitivity),
+        )
+        result = store.log_daily_nutrition(
+            actor=actor,
+            owner_id=args.owner_id,
+            log_date=args.log_date,
+            meals=json.loads(args.meals_json),
+            estimated_totals=json.loads(args.totals_json),
+            assessment_summary=args.summary,
+            uncertainty_note=args.uncertainty_note,
+            sensitivity_level=SensitivityLevel(args.sensitivity),
+        )
+        print(json.dumps(result, indent=2))
+    finally:
+        store.close()
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="personal-erp-memory", description="Functional Memory v0.1 CLI")
     parser.add_argument("--database-url", default=_default_db_url(), help="SQLAlchemy database URL")
@@ -215,6 +241,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_block.add_argument("--role", default="writer", choices=["reader", "writer", "owner"])
     p_block.add_argument("--max-sensitivity", default="internal", choices=[s.value for s in SensitivityLevel])
     p_block.set_defaults(func=cmd_log_block)
+
+    p_nut = sub.add_parser("log-nutrition", help="Log daily meals and AI-estimated nutrition/calories")
+    p_nut.add_argument("--owner-id", default="owner-local")
+    p_nut.add_argument("--log-date", required=True)
+    p_nut.add_argument("--meals-json", required=True)
+    p_nut.add_argument("--totals-json", required=True)
+    p_nut.add_argument("--summary", required=True)
+    p_nut.add_argument(
+        "--uncertainty-note",
+        default="AI rough estimate (~±15-20% without weighed portions)",
+    )
+    p_nut.add_argument("--sensitivity", default="sensitive", choices=[s.value for s in SensitivityLevel])
+    p_nut.add_argument("--role", default="owner", choices=["reader", "writer", "owner"])
+    p_nut.add_argument("--max-sensitivity", default="sensitive", choices=[s.value for s in SensitivityLevel])
+    p_nut.set_defaults(func=cmd_log_nutrition)
 
     return parser
 

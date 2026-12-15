@@ -682,6 +682,64 @@ class MemoryStore:
             idempotency_key=idempotency_key,
         )
 
+    def log_daily_nutrition(
+        self,
+        actor: ActorContext,
+        owner_id: str,
+        log_date: str,
+        meals: list[dict[str, Any]],
+        estimated_totals: dict[str, Any],
+        assessment_summary: str,
+        uncertainty_note: str = "AI rough estimate (~±15-20% without weighed portions)",
+        source: str = "daily_nutrition_v0_1",
+        sensitivity_level: SensitivityLevel = SensitivityLevel.SENSITIVE,
+        workflow_run_id: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """Record user-reported daily meals and AI-estimated nutrition/calorie summary separately."""
+        if not isinstance(log_date, str) or not log_date.strip():
+            raise ValueError("log_date must be a non-empty string (e.g. YYYY-MM-DD).")
+        if not isinstance(meals, list) or len(meals) == 0:
+            raise ValueError("meals must be a non-empty list.")
+
+        clean_date = log_date.strip()
+        meals_key = f"{idempotency_key}:meals" if idempotency_key else None
+        est_key = f"{idempotency_key}:estimate" if idempotency_key else None
+
+        meal_log = self.record_observation(
+            actor=actor,
+            owner_id=owner_id,
+            domain="nutrition",
+            summary=f"[{clean_date}] Daily meals ({len(meals)} entries)",
+            payload={"log_date": clean_date, "meals": meals},
+            epistemic_type=EpistemicType.USER_REPORTED,
+            verification_status=VerificationStatus.VERIFIED,
+            sensitivity_level=sensitivity_level,
+            source=source,
+            workflow_run_id=workflow_run_id,
+            idempotency_key=meals_key,
+        )
+        nutrition_estimate = self.record_snapshot(
+            actor=actor,
+            owner_id=owner_id,
+            snapshot_type="daily_nutrition_estimate",
+            state_data={
+                "log_date": clean_date,
+                "estimated_totals": estimated_totals,
+                "assessment_summary": assessment_summary,
+                "uncertainty_note": uncertainty_note,
+                "meal_observation_id": meal_log["id"],
+            },
+            epistemic_type=EpistemicType.AI_INFERENCE,
+            verification_status=VerificationStatus.UNVERIFIED,
+            sensitivity_level=sensitivity_level,
+            source=source,
+            workflow_run_id=workflow_run_id,
+            evidence_refs=[meal_log["id"]],
+            idempotency_key=est_key,
+        )
+        return {"meal_log": meal_log, "nutrition_estimate": nutrition_estimate}
+
     def record_event(
         self,
         actor: ActorContext,
