@@ -388,6 +388,75 @@ class FunctionalMemoryAcceptanceTests(unittest.TestCase):
             self.assertEqual(len(payload["tables"]["workflow_runs"]), 1)
             self.assertEqual(len(payload["tables"]["review_results"]), 1)
 
+    def test_cli_backup_writes_outside_repo_and_blocks_git_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = Path(tmpdir)
+            db_path = tmp_root / "backup_smoke.db"
+            db_url = f"sqlite:///{db_path.as_posix()}"
+            env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+
+            subprocess.run(
+                [sys.executable, "-m", "personal_erp.memory.cli", "--database-url", db_url, "init-db"],
+                check=True,
+                capture_output=True,
+                env=env,
+            )
+            subprocess.run(
+                [sys.executable, "-m", "personal_erp.memory.cli", "--database-url", db_url, "seed-synthetic"],
+                check=True,
+                capture_output=True,
+                env=env,
+            )
+
+            safe_dir = tmp_root / "outside_backups"
+            ok_proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "personal_erp.memory.cli",
+                    "--database-url",
+                    db_url,
+                    "backup",
+                    "--owner-id",
+                    "synthetic-owner-01",
+                    "--out-dir",
+                    str(safe_dir),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            ok_info = json.loads(ok_proc.stdout)
+            backup_file = Path(ok_info["path"])
+            self.assertTrue(backup_file.exists())
+            backed_payload = json.loads(backup_file.read_text(encoding="utf-8"))
+            self.assertEqual(len(backed_payload["tables"]["workflow_runs"]), 1)
+
+            # Writing inside a directory containing .git must fail with non-zero exit code
+            fake_repo = tmp_root / "fake_repo"
+            (fake_repo / ".git").mkdir(parents=True)
+            nested = fake_repo / "exports"
+            blocked = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "personal_erp.memory.cli",
+                    "--database-url",
+                    db_url,
+                    "backup",
+                    "--owner-id",
+                    "synthetic-owner-01",
+                    "--out-dir",
+                    str(nested),
+                ],
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("Refusing to write personal backup", blocked.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

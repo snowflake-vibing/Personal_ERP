@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from .models import (
     ActorContext,
@@ -206,6 +207,41 @@ def cmd_log_nutrition(args: argparse.Namespace) -> None:
         store.close()
 
 
+def _is_inside_git_repo(path: Path) -> bool:
+    resolved = path.resolve()
+    return any((parent / ".git").exists() for parent in (resolved, *resolved.parents))
+
+
+def cmd_backup(args: argparse.Namespace) -> None:
+    out_dir = Path(args.out_dir)
+    if _is_inside_git_repo(out_dir) and not args.allow_in_repo:
+        raise SystemExit(
+            f"Refusing to write personal backup inside a Git repository: {out_dir.resolve()}. "
+            "Choose a directory outside the repo (or pass --allow-in-repo explicitly)."
+        )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    store = MemoryStore(args.database_url)
+    try:
+        actor = ActorContext(
+            owner_id=args.owner_id,
+            actor_id="cli-backup",
+            role=Role.OWNER,
+            max_sensitivity=SensitivityLevel(args.max_sensitivity),
+        )
+        payload = store.export_owner_memory(actor=actor, owner_id=args.owner_id)
+    finally:
+        store.close()
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    safe_owner = "".join(c if c.isalnum() or c in "-_" else "_" for c in args.owner_id)
+    target = out_dir / f"personal_erp_backup_{safe_owner}_{stamp}.json"
+    target.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    table_counts = {tbl: len(rows) for tbl, rows in payload["tables"].items()}
+    print(json.dumps({"status": "backed_up", "path": str(target), "table_counts": table_counts}, indent=2))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="personal-erp-memory", description="Functional Memory v0.1 CLI")
     parser.add_argument("--database-url", default=_default_db_url(), help="SQLAlchemy database URL")
@@ -256,6 +292,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_nut.add_argument("--role", default="owner", choices=["reader", "writer", "owner"])
     p_nut.add_argument("--max-sensitivity", default="sensitive", choices=[s.value for s in SensitivityLevel])
     p_nut.set_defaults(func=cmd_log_nutrition)
+
+    p_backup = sub.add_parser("backup", help="Write an authorized JSON backup outside any Git repository")
+    p_backup.add_argument("--owner-id", default="owner-local")
+    p_backup.add_argument("--out-dir", default=str(Path.home() / "Personal_ERP_Backups"))
+    p_backup.add_argument("--max-sensitivity", default="restricted", choices=[s.value for s in SensitivityLevel])
+    p_backup.add_argument("--allow-in-repo", action="store_true", help="Override Git repository safety check")
+    p_backup.set_defaults(func=cmd_backup)
 
     return parser
 
