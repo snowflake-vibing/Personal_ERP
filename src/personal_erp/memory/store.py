@@ -26,6 +26,7 @@ from sqlalchemy import (
     update,
 )
 from sqlalchemy.engine import Connection, Engine
+from sqlalchemy.pool import StaticPool
 
 from .models import (
     ActorContext,
@@ -314,7 +315,12 @@ class MemoryStore:
 
     def __init__(self, database_url: str = "sqlite:///personal_erp_dev.db") -> None:
         self.database_url = database_url
-        self.engine: Engine = create_engine(database_url, future=True)
+        engine_kwargs: dict[str, Any] = {"future": True}
+        if database_url.startswith("sqlite"):
+            engine_kwargs["connect_args"] = {"check_same_thread": False}
+            if database_url in {"sqlite://", "sqlite:///:memory:"}:
+                engine_kwargs["poolclass"] = StaticPool
+        self.engine: Engine = create_engine(database_url, **engine_kwargs)
         self.metadata = _build_metadata()
         self.tables = self.metadata.tables
 
@@ -635,6 +641,45 @@ class MemoryStore:
                 "created_at": now,
                 "updated_at": now,
             },
+        )
+
+    def log_work_block(
+        self,
+        actor: ActorContext,
+        owner_id: str,
+        output_summary: str,
+        duration_minutes: float,
+        friction_note: Optional[str] = None,
+        domain: str = "work",
+        source: str = "quick_block_log",
+        sensitivity_level: SensitivityLevel = SensitivityLevel.INTERNAL,
+        workflow_run_id: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """Record a quick 1-line work block: output summary, duration in minutes, and optional friction."""
+        if (
+            not isinstance(duration_minutes, (int, float))
+            or isinstance(duration_minutes, bool)
+            or duration_minutes <= 0
+        ):
+            raise ValueError("duration_minutes must be a positive number.")
+        return self.record_observation(
+            actor=actor,
+            owner_id=owner_id,
+            domain=domain,
+            summary=f"[{duration_minutes}m] {output_summary}",
+            payload={
+                "output_summary": output_summary,
+                "duration_minutes": duration_minutes,
+                "had_friction": bool(friction_note),
+                "friction_note": friction_note,
+            },
+            epistemic_type=EpistemicType.USER_REPORTED,
+            verification_status=VerificationStatus.VERIFIED,
+            sensitivity_level=sensitivity_level,
+            source=source,
+            workflow_run_id=workflow_run_id,
+            idempotency_key=idempotency_key,
         )
 
     def record_event(

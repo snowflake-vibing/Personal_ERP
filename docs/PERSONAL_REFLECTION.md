@@ -37,6 +37,12 @@ Hỗ trợ **Self-understanding**, **Emotional Reflection**, **Pattern Recogniti
 6. `consolidate_memory` *(Mandatory if write authorized)*: lưu có kiểm soát vào `observations`, `state_snapshots`, `review_results` (`review_type='personal_reflection'`); chỉ cập nhật `personal_context` (longitudinal profile) khi chủ sở hữu phê duyệt tường minh.
 7. `collect_feedback` *(Mandatory)*: ghi nhận phản hồi sau phiên vào `feedback` để phục vụ vòng lặp *experiment-first*.
 
+## Conversational UX rules (Draft — from run-1 feedback)
+Rút ra từ phản hồi phiên thử nghiệm đầu tiên (`3/5` — *hơi máy móc hoặc chưa đủ sâu*):
+1. **Ẩn chi tiết kỹ thuật trong lời thoại:** không hiển thị tên bước nội bộ, `checkpoint_version`, UUID hay nhãn schema giữa mạch phản tư; các metadata này chỉ được ghi ngầm qua MCP/CLI vào database.
+2. **Đào sâu linh hoạt theo tín hiệu thật:** khi chủ sở hữu nhắc tới một điểm nghẽn hoặc tín hiệu rõ (ví dụ một đoạn trì trệ cụ thể), ưu tiên hỏi thẳng vào tình huống đó thay vì đi máy móc qua các câu hỏi mẫu cố định.
+3. **Tự nhiên trong hội thoại, chặt chẽ trong lưu trữ:** vẫn giữ nguyên phân tách `user_reported` / `ai_inference` và quyền `sensitivity` ở tầng DB, nhưng diễn đạt ngắn gọn, tự nhiên như người đối thoại.
+
 ## Checkpoints, privacy & boundaries
 - Trạng thái phiên và checkpoint được lưu qua `workflow_runs` để hỗ trợ tạm dừng và tiếp quản giữa các AI client (Level 6 portability target) mà không lặp lại bước đã hoàn thành.
 - Mặc định `sensitivity_level = 'sensitive'`; mọi actor không đủ clearance sẽ bị từ chối và ghi vào `audit_logs`.

@@ -10,16 +10,19 @@ AI-powered Personal Governance System, conversation-first, GitHub-backed, AI-agn
 ## Approved constraints
 Constitution v0.2, operational model v0.1, Weekly Review MVP direction, experiment-first and feedback after every use, owner-defined timebox (no default), GitHub maintenance after completed Weekly Review. AI may design experimental details within authority; methodology/governance/permission changes and permanent changes beyond authority require owner approval. No blanket execution authority.
 ## Next task
-1. Run an experimental Weekly Review v0.1 or Personal Reflection v0.1 session against local PostgreSQL 16 (with owner-defined timebox) and collect feedback.
-2. Evaluate MCP/REST exposure for cross-AI portability (Level 6 target) and managed PostgreSQL (e.g., Supabase) based on feedback.
+1. Connect any MCP-capable AI client to local `python -m personal_erp.mcp_server` (configure `DATABASE_URL` and least-privilege `PERSONAL_ERP_ROLE`/`PERSONAL_ERP_MAX_SENSITIVITY` locally, outside git).
+2. Run a live experimental **Weekly Review v0.1** (with owner-defined timebox) and/or **Personal Reflection** using the updated conversational UX rules, then collect feedback.
+3. Evaluate managed PostgreSQL (e.g., Supabase) and workspace integrations (Calendar/Tasks) after owner approval.
 Ask only for material blockers, permissions, costs or governance choices. Do not provision paid/cloud resources without approval.
 ## Current state
-Functional Memory v0.1 and Personal Reflection v0.1 (Draft/Experimental) verified locally on SQLite and live Docker PostgreSQL 16:
+Functional Memory v0.1, local MCP server, ActivityWatch summary collector, Personal Reflection v0.1, and Weekly Review v0.1 (all Draft/Experimental) verified locally on SQLite and live Docker PostgreSQL 16:
 - `db/migrations/0001_functional_memory_schema.sql` & `0002_rls_and_roles.sql` (PostgreSQL 16+ DDL, 10 candidate tables, least-privilege roles & tightened `USING`/`WITH CHECK` RLS policies), verified with `db/verify_rls.sql` on Docker PostgreSQL 16 (`personal_erp_postgres`, port `5433`).
 - `docker-compose.yml` & `.env.example` for local PostgreSQL dev (no secrets).
-- `src/personal_erp/memory/` (`models.py`, `store.py`, `cli.py`) with `Uuid(as_uuid=False)` and `psycopg[binary]` support, implementing authorized CRUD, epistemic metadata, idempotency, revision/correction, audit logs, checkpoint/resume, and JSON export.
-- `docs/PERSONAL_REFLECTION.md` & `src/personal_erp/workflows/personal_reflection.py` (Draft): `PersonalReflectionSession` and CLI implementing Gibbs' cycle baseline, owner-defined timebox enforcement, checkpoint/resume, epistemic separation, default `sensitive` clearance, explicit profile-update approval, and post-run feedback.
-- `tests/test_functional_memory.py` & `tests/test_personal_reflection.py`: 12/12 synthetic acceptance tests passing on SQLite AND 12/12 passing on live Docker PostgreSQL 16; CLI smoke tests verified.
-- Cloud DB provisioning, live owner experimental runs, and workspace integrations remain pending/TBD. Keep draft status and update decision log for approvals. Do not claim tests or writes succeeded without evidence.
+- `src/personal_erp/memory/` (`models.py`, `store.py`, `cli.py`) implementing authorized CRUD, epistemic metadata, idempotency, revision/correction, audit logs, checkpoint/resume, JSON export, and Quick Block Log (`log_work_block` / `log-block`).
+- `src/personal_erp/collectors/activitywatch.py`: read-only local ActivityWatch aggregator (`titles_included=False` by default) + opt-in `persist_activitywatch_summary`, verified against live local `aw-server` (`127.0.0.1:5600`) without persisting private data to git.
+- `src/personal_erp/mcp_server.py`: local stdio MCP server (`MCPServer` from `mcp>=2.0`) wrapping memory, Quick Block Log, both workflows, and read-only ActivityWatch summary.
+- `docs/PERSONAL_REFLECTION.md` & `src/personal_erp/workflows/` (`personal_reflection.py`, `weekly_review.py`): Draft workflow orchestrators & CLIs with owner-defined timebox, checkpoint/resume, `missing_data_markers`, and run-1 conversational UX refinements.
+- `tests/` (`test_functional_memory.py`, `test_personal_reflection.py`, `test_weekly_review.py`, `test_activitywatch_and_mcp.py`): 19/19 synthetic acceptance tests passing on SQLite AND 19/19 passing on live Docker PostgreSQL 16.
+- Cloud DB provisioning, live Weekly Review v0.1 run, and workspace integrations remain pending/TBD. Keep draft status and update decision log for approvals. Do not claim tests or writes succeeded without evidence.
 ## Privacy
 Repository public. Never commit personal history, sensitive records, credentials, tokens, real database exports or secrets. Keep private data separate. Use synthetic fixtures.

@@ -16,6 +16,13 @@ dependencies = [
 postgres = [
     "psycopg[binary]>=3.1",
 ]
+mcp = [
+    "mcp>=2.0",
+]
+all = [
+    "psycopg[binary]>=3.1",
+    "mcp>=2.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

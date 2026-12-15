@@ -25,10 +25,10 @@ Repository public: không lưu dữ liệu cá nhân nhạy cảm hoặc thông 
 - [Workflow Standard](docs/WORKFLOW_STANDARD.md)
 
 ## Experimental MVP
-- [Weekly Review v0.1](docs/WEEKLY_REVIEW.md) — Draft experimental baseline; owner-defined timebox.
+- [Weekly Review v0.1](docs/WEEKLY_REVIEW.md) — Draft experimental baseline (`src/personal_erp/workflows/weekly_review.py`); owner-defined timebox.
 - [Personal Reflection v0.1](docs/PERSONAL_REFLECTION.md) — Draft experimental baseline (`src/personal_erp/workflows/personal_reflection.py`); owner-defined timebox.
 - Development: Experiment-first, feedback after each run.
 
 ## Technical handoff
 - [Developer handoff](docs/HANDOFF.md) — start here for Codex or Antigravity.
-- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — Draft, Functional Memory v0.1 prototype implemented (`db/migrations/`, `src/personal_erp/memory/`, `tests/test_functional_memory.py`).
+- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — Draft, Functional Memory v0.1, local MCP server (`src/personal_erp/mcp_server.py`), and ActivityWatch summary collector (`src/personal_erp/collectors/activitywatch.py`).

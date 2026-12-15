@@ -142,14 +142,42 @@ def cmd_query(args: argparse.Namespace) -> None:
 
 def cmd_export(args: argparse.Namespace) -> None:
     store = MemoryStore(args.database_url)
-    actor = ActorContext(
-        owner_id=args.owner_id,
-        actor_id="cli-export",
-        role=Role.OWNER,
-        max_sensitivity=SensitivityLevel(args.max_sensitivity),
-    )
-    payload = store.export_owner_memory(actor=actor, owner_id=args.owner_id)
-    print(json.dumps(payload, indent=2))
+    try:
+        actor = ActorContext(
+            owner_id=args.owner_id,
+            actor_id="cli-export",
+            role=Role.OWNER,
+            max_sensitivity=SensitivityLevel(args.max_sensitivity),
+        )
+        payload = store.export_owner_memory(actor=actor, owner_id=args.owner_id)
+        print(json.dumps(payload, indent=2))
+    finally:
+        store.close()
+
+
+def cmd_log_block(args: argparse.Namespace) -> None:
+    store = MemoryStore(args.database_url)
+    if args.database_url.startswith("sqlite"):
+        store.initialize()
+    try:
+        actor = ActorContext(
+            owner_id=args.owner_id,
+            actor_id="cli-block-log",
+            role=Role(args.role),
+            max_sensitivity=SensitivityLevel(args.max_sensitivity),
+        )
+        row = store.log_work_block(
+            actor=actor,
+            owner_id=args.owner_id,
+            output_summary=args.output,
+            duration_minutes=args.duration_minutes,
+            friction_note=args.friction,
+            domain=args.domain,
+            sensitivity_level=SensitivityLevel(args.sensitivity),
+        )
+        print(json.dumps(row, indent=2))
+    finally:
+        store.close()
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -176,6 +204,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_export.add_argument("--owner-id", default="synthetic-owner-01")
     p_export.add_argument("--max-sensitivity", default="sensitive", choices=[s.value for s in SensitivityLevel])
     p_export.set_defaults(func=cmd_export)
+
+    p_block = sub.add_parser("log-block", help="Log a quick work block (output, duration, optional friction)")
+    p_block.add_argument("--owner-id", default="owner-local")
+    p_block.add_argument("--output", required=True)
+    p_block.add_argument("--duration-minutes", type=float, required=True)
+    p_block.add_argument("--friction", default=None)
+    p_block.add_argument("--domain", default="work")
+    p_block.add_argument("--sensitivity", default="internal", choices=[s.value for s in SensitivityLevel])
+    p_block.add_argument("--role", default="writer", choices=["reader", "writer", "owner"])
+    p_block.add_argument("--max-sensitivity", default="internal", choices=[s.value for s in SensitivityLevel])
+    p_block.set_defaults(func=cmd_log_block)
 
     return parser
 
